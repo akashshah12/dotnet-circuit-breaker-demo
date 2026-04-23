@@ -42,10 +42,10 @@ builder.Services
         client.DefaultRequestHeaders.Add("Accept", "application/json");
     })
     // Outermost first — wraps everything below it
-    .AddPolicyHandler(ResiliencePolicies.Fallback(policyLogger))
-    .AddPolicyHandler(ResiliencePolicies.Retry(policyLogger))
-    .AddPolicyHandler(ResiliencePolicies.CircuitBreaker(policyLogger))
-    .AddPolicyHandler(ResiliencePolicies.Timeout(policyLogger));  // Innermost — closest to HTTP call
+    .AddPolicyHandler(ResiliencePolicies.Fallback(policyLogger))        // Layer 4 — outermost
+    .AddPolicyHandler(ResiliencePolicies.Retry(policyLogger))           // Layer 3
+    .AddPolicyHandler(ResiliencePolicies.CircuitBreaker(policyLogger))  // Layer 2
+    .AddPolicyHandler(ResiliencePolicies.Timeout(policyLogger));        // Layer 1 — Innermost — closest to HTTP call
 
 // ─────────────────────────────────────────────────────────────────────────────
 // STANDARD ASP.NET CORE SERVICES
