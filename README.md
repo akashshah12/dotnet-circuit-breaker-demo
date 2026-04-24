@@ -24,22 +24,19 @@ All four are layered in the correct wrapping order so they compose properly in p
 
 ```
 dotnet-circuit-breaker-demo/
-├── src/
-│   └── CircuitBreakerDemo/
-│       ├── Controllers/
-│       │   └── OrdersController.cs      # POST /api/orders/checkout
-│       ├── Models/
-│       │   ├── CheckoutRequest.cs
-│       │   └── PaymentResult.cs
-│       ├── Policies/
-│       │   └── ResiliencePolicies.cs    # All four Polly policies, separated
-│       ├── Services/
-│       │   ├── IPaymentService.cs
-│       │   └── PaymentService.cs        # Typed HttpClient — factory-managed
-│       ├── Program.cs                   # DI wiring + policy wrapping order
-│       ├── appsettings.json
-│       └── appsettings.Development.json
-├── .gitignore
+├── Controllers/
+│   └── OrdersController.cs      # POST /api/orders/checkout
+├── Models/
+│   ├── CheckoutRequest.cs
+│   └── PaymentResult.cs
+├── Policies/
+│   └── ResiliencePolicies.cs    # All four Polly policies, separated
+├── Services/
+├── IPaymentService.cs
+│   └── PaymentService.cs        # Typed HttpClient — factory-managed
+├── Program.cs                   # DI wiring + policy wrapping order
+├── appsettings.json
+└── appsettings.Development.json
 └── README.md
 ```
 
